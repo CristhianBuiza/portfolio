@@ -1,0 +1,54 @@
+---
+import Intro from "../components/Intro.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
+import Profile from "../components/Profile.astro";
+import "../styles/base.css";
+import "../styles/design.css";
+import "../styles/nocturno.css";
+export function getStaticPaths() {
+  return [undefined, "es", "en"].map((lang) => ({ params: { lang } }));
+}
+const language = Astro.params.lang || "es";
+const title = "Cristhian Buiza Infantes · Senior Full Stack Developer & AI Engineer";
+const description =
+  language === "es"
+    ? "Desarrollo web e ingeniería de IA en Lima, Perú. Proyectos, experiencia y CV de Cristhian Buiza."
+    : "Full stack development and AI engineering in Lima, Peru. Work, projects and resume of Cristhian Buiza.";
+---
+
+<!doctype html>
+<html lang={language} data-locale={Astro.params.lang ?? "auto"} data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="theme-color" content="#121127" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121127'/%3E%3Ctext x='3' y='23' font-size='18' font-weight='bold' fill='%2386f1c2'%3ECB%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+  </head>
+  <body class="night">
+    <a class="skip" href="#main" data-es="Saltar al contenido" data-en="Skip to content">
+      {language === "es" ? "Saltar al contenido" : "Skip to content"}
+    </a>
+    <main id="main">
+      <Intro />
+      <Experience />
+      <Projects />
+      <Profile />
+    </main>
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Header from "./Header.astro";
+import Sky from "./Sky.astro";
+import Desk from "./Desk.astro";
+import Icon from "./Icon.astro";
+import Text from "./Text.astro";
+import Resume from "./Resume.astro";
+---
+
+<div class="topsite">
+  <Sky />
+  <Header />
+  <section class="intro wrap">
+    <div class="hello enter">
+      <div class="eyebrow">
+        <i></i>
+        <Text value={["Lima, Perú", "Lima, Peru"]} />
+        <time></time>
+      </div>
+      <h1>
+        Cristhian <br />
+        Buiza<span class="dot">_</span>
+      </h1>
+      <h2>
+        <Text
+          value={[
+            "Desarrollador full stack senior e ingeniero de IA",
+            "Senior Full Stack Developer & AI Engineer",
+          ]}
+        />
+      </h2>
+      <p>
+        <Text
+          value={[
+            "De los resultados en vivo de Depor a los agentes de IA en ITTI Digital.",
+            "From live scores at Depor to AI agents at ITTI Digital.",
+          ]}
+        />
+      </p>
+      <div class="launch">
+        <a class="cta" href="#experience">
+          <Text value={["Ver experiencia", "View experience"]} />
+          <Icon name="arrow" />
+        </a>
+        <Resume />
+      </div>
+    </div>
+    <Desk />
+  </section>
+</div>

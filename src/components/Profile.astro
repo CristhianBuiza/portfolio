@@ -1,0 +1,68 @@
+---
+import data from "../data/portfolio.json";
+import Text from "./Text.astro";
+import Icon from "./Icon.astro";
+import Resume from "./Resume.astro";
+---
+
+<section id="skills" class="story">
+  <div class="inner">
+    <div class="heading">
+      <small>03</small>
+      <h2>
+        <Text value={["Tecnología y formación", "Skills and education"]} />
+      </h2>
+    </div>
+    <div class="training">
+      <div>
+        {data.skills.map(({ title, desc }) => (
+          <div class="skill">
+            <b>
+              <Text value={title} />
+            </b>
+            <p>{desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="school">
+        <article>
+          <small>2018 — 2024</small>
+          <h3>
+            <Text value={["Ingeniería de Sistemas", "Systems Engineering"]} />
+          </h3>
+          Universidad César Vallejo
+        </article>
+        <article>
+          <small>2016 — 2018</small>
+          <h3>
+            <Text value={["Inglés", "English"]} />
+          </h3>
+          ICPNA · Lima
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<footer id="contact">
+  <div class="inner">
+    <h2>
+      <Text value={["Hablemos", "Let’s talk"]} />
+      <span class="dot">.</span>
+    </h2>
+    <a href="mailto:cristianbuiza@gmail.com">
+      cristianbuiza@gmail.com <Icon name="external" />
+    </a>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/cristhianbuizainfantes/" target="_blank" rel="noopener">
+        LinkedIn <Icon name="external" />
+      </a>
+      <a href="https://github.com/CristhianBuiza" target="_blank" rel="noopener">
+        GitHub <Icon name="external" />
+      </a>
+      <Resume />
+      <a class="top" href="#main">
+        <Text value={["Volver arriba", "Back to top"]} /> ↑
+      </a>
+    </div>
+  </div>
+</footer>

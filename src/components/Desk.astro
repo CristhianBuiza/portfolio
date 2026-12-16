@@ -1,0 +1,78 @@
+---
+import Icon from "./Icon.astro";
+import Text from "./Text.astro";
+const choices = [
+  ["itti", "ITTI Digital", "ITTI Digital", "job-0", "news", "#bba7fb", 0],
+  ["depor", "Depor", "Depor Resultados", "job-2", "football", "#d4e547", "depor"],
+  ["compartimelo", "Compartimelo", "Compartimelo", "product-0", "share", "#88e4bf", 1],
+  ["pay", "Pay Verifier", "Binance Pay Verifier", "product-1", "pay", "#ffcd72", 2],
+  ["calor", "Calor", "Calor", "repo-0", "heat", "#ff8c70", 3],
+  ["mcp", "MCP", "Cursor MCP Plugins", "repo-3", "nodes", "#96ccff", 4],
+  ["srvmon", "srvmon", "srvmon", "repo-4", "stats", "#a4e98c", 5],
+] as const;
+---
+
+<div class="machine">
+  <div class="desk">
+    <figure
+      class="stage"
+      id="monitor"
+      data-visual
+      aria-label="Estudio 3D de Cristhian"
+      data-alt="Cristhian’s 3D studio"
+    >
+      <img
+        class="still-image"
+        width="1100"
+        height="615"
+        src="/stills/night-2.webp"
+        alt=""
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+  <div class="dock">
+    <div class="dock-heading">
+      <div id="screen-title">
+        <Icon name="monitor" />
+        <Text value={["Cambiar pantalla", "Switch screen"]} />
+      </div>
+      <a href="#product-1" id="select">
+        <Text value={["Ver detalles", "View details"]} />
+        <Icon name="external" />
+      </a>
+    </div>
+    <div class="choices" role="group" aria-labelledby="screen-title">
+      {choices.map(([screen, label, name, target, icon, color, still]) => (
+        <button
+          class="pick"
+          style={"--chip:" + color}
+          aria-pressed={screen === "pay"}
+          aria-controls="monitor"
+          aria-label={name}
+          data-screen={screen}
+          data-title={name}
+          data-target={target}
+          data-day={"/stills/day-" + still + ".webp"}
+          data-night={"/stills/night-" + still + ".webp"}
+          data-day-en={screen === "depor" ? "/stills/day-depor-en.webp" : undefined}
+          data-night-en={screen === "depor" ? "/stills/night-depor-en.webp" : undefined}
+        >
+          <span class="app-icon">
+            <Icon name={icon} />
+          </span>
+          <span class="tile-label">
+            {label}
+            {screen === "depor" && <span class="tile-extra"> Resultados</span>}
+          </span>
+          <span class="marked">
+            <Icon name="check" />
+          </span>
+        </button>
+      ))}
+    </div>
+    <span class="sr-only" id="project-name" role="status" aria-live="polite">
+      Binance Pay Verifier
+    </span>
+  </div>
+</div>

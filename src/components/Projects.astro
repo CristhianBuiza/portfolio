@@ -1,0 +1,109 @@
+---
+import data from "../data/portfolio.json";
+import Icon from "./Icon.astro";
+import Text from "./Text.astro";
+const github = "https://github.com/CristhianBuiza";
+---
+
+<section class="products" id="projects">
+  <div class="inner">
+    <div class="heading">
+      <small>02</small>
+      <h2>
+        <Text value={["Productos propios", "Personal projects"]} />
+      </h2>
+    </div>
+    <div class="duo">
+      {data.products.map(({ name, url, desc, stack }, i) => (
+        <article class="product" id={"product-" + i}>
+          <div class={"art art" + i} aria-hidden="true">
+            <div class="shot">
+              {i === 1 ? (
+                <>
+                  <div class="status">
+                    <b>USDT</b>
+                    <b>···</b>
+                  </div>
+                  <div class="check">✓</div>
+                  <strong>
+                    <Text value={["Importe coincidente", "Amount matches"]} />
+                  </strong>
+                  <small>DEMO</small>
+                </>
+              ) : (
+                <>
+                  <div class="status">
+                    <b>Compartimelo</b>
+                    <b>···</b>
+                  </div>
+                  <div class="pf">
+                    <b>♫</b>
+                    <b>▶</b>
+                    <b>✦</b>
+                  </div>
+                  <div class="people">
+                    <i>C</i>
+                    <i>M</i>
+                    <i>L</i>
+                    <i>+</i>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <div class="prodtext">
+            <small class="statusline">
+              <Text
+                value={
+                  i === 1
+                    ? ["Próximamente · En desarrollo", "Coming soon · In development"]
+                    : ["En línea · Perú", "Live · Peru"]
+                }
+              />
+            </small>
+            <h3>{name}</h3>
+            <p>
+              <Text value={desc} />
+            </p>
+            <div class="tools">
+              {String(stack)
+                .split(" · ")
+                .map((item) => (
+                  <span>{item}</span>
+                ))}
+            </div>
+            {url ? (
+              <a class="visit" href={String(url)} target="_blank" rel="noopener">
+                <Text value={["Visitar Compartimelo", "Visit Compartimelo"]} />
+                <Icon name="external" />
+              </a>
+            ) : (
+              <p class="note">
+                <Text
+                  value={[
+                    "Proyecto independiente en desarrollo. La pantalla muestra un ejemplo.",
+                    "Independent project in development. The screen shows a sample result.",
+                  ]}
+                />
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="subhead">
+      <Text value={["Código abierto", "Open source"]} />
+      <a href={github} target="_blank" rel="noopener">
+        GitHub <Icon name="external" />
+      </a>
+    </div>
+    {data.oss.map(({ title, path, desc, stack }, i) => (
+      <a id={"repo-" + i} class="repo" href={github + "/" + path} target="_blank" rel="noopener">
+        <b>{title}</b>
+        <Text value={desc} />
+        <small>{stack}</small>
+        <Icon name="external" />
+      </a>
+    ))}
+  </div>
+</section>

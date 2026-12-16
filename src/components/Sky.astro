@@ -1,0 +1,58 @@
+---
+function sky() {
+  let s = 53;
+  function r() {
+    s = (s * 16807) % 2147483647;
+    return s / 2147483647;
+  }
+  let art =
+    '<svg class="sky" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><pattern id="windows" width="27" height="33" patternUnits="userSpaceOnUse"><path fill="#ffc99c" d="M5 7h4v5H5zm12 14h6v4h-6Z"/></pattern></defs>';
+  for (let i = 0; i < 140; i++)
+    art +=
+      '<circle cx="' +
+      Math.round(1600 * r()) +
+      '" cy="' +
+      Math.round(r() * 590) +
+      '" r="' +
+      (0.45 + r() * 1.3) +
+      '" fill="white" opacity="' +
+      (0.12 + 0.65 * r()) +
+      '"/>';
+  for (let l = 0; l < 3; l++)
+    for (let a = 0; a < 1600;) {
+      let w = 19 + Math.round(70 * r()),
+        h = Math.round(190 - l * 60 + r() * 170),
+        y = 900 - h;
+      art +=
+        '<g fill="' +
+        ["#484072", "#302a55", "#1b1937"][l] +
+        '"><path d="M' +
+        a +
+        " 900v-" +
+        h +
+        "h" +
+        w +
+        "v" +
+        h +
+        '"/><rect x="' +
+        (a + 6) +
+        '" y="' +
+        (y + 10) +
+        '" width="' +
+        (w - 12) +
+        '" height="' +
+        (h - 10) +
+        '" fill="url(#windows)" opacity="' +
+        (0.05 + 0.36 * r()) +
+        '"/><path d="M' +
+        (a + 7) +
+        " " +
+        y +
+        'v-13h9v13"/></g>';
+      a += w;
+    }
+  return art + "</svg>";
+}
+---
+
+<Fragment set:html={sky()} />

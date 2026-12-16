@@ -1,0 +1,76 @@
+---
+import data from "../data/portfolio.json";
+import Text from "./Text.astro";
+import Icon from "./Icon.astro";
+const metrics = [
+  ["−25%", "Tiempo de lanzamiento", "Time to launch", "ITTI Digital", 0],
+  ["−20%", "Tiempo de respuesta de API", "API response time", "Depor", 2],
+  ["+35%", "Tráfico orgánico", "Organic traffic", "DGC Publicidad", 3],
+] as const;
+---
+
+<section id="experience" class="story">
+  <div class="inner">
+    <div class="heading">
+      <small>01</small>
+      <h2>
+        <Text value={["Experiencia profesional", "Work experience"]} />
+      </h2>
+    </div>
+    <div class="stats">
+      {metrics.map(([m, es, en, who, id]) => (
+        <a href={"#job-" + id}>
+          <strong>{m}</strong>
+          <div>
+            <Text value={[es, en]} />
+            <small>{who}</small>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="jobs">
+      {data.jobs.map(({ name, date, role, loc, desc, win, extra, stack, project }, i) => (
+        <article class="job" id={"job-" + i}>
+          <div class="when">
+            <Text value={date} />
+            <small>
+              <Text value={loc} />
+            </small>
+          </div>
+          <div class="what">
+            <h3>{name}</h3>
+            <h4>
+              <Text value={role} />
+            </h4>
+            <p>
+              <Text value={desc} />
+            </p>
+            <p class="win">
+              <Text value={win} />
+            </p>
+            <details>
+              <summary>
+                <Text value={["Más sobre mi trabajo", "More about my work"]} />
+                <Icon name="plus" />
+              </summary>
+              <p>
+                <Text value={extra} />
+              </p>
+              <div class="tools">
+                {String(stack)
+                  .split(" · ")
+                  .map((item) => (item === "IA" ? <Text value={["IA", "AI"]} /> : <span>{item}</span>))}
+              </div>
+            </details>
+          </div>
+          {project && (
+            <a class="job-project" href={project.url} target="_blank" rel="noopener noreferrer">
+              <Text value={project.label} />
+              <Icon name="external" />
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

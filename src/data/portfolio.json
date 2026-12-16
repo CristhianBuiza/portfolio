@@ -1,0 +1,176 @@
+{
+  "profile": [
+    "Desarrollo plataformas de noticias y aplicaciones con Next.js y Go. En equipos de Perú y Paraguay he trabajado en la publicación de contenidos, resultados deportivos en vivo y herramientas de IA para desarrolladores.",
+    "I build news platforms and applications with Next.js and Go. My work with teams in Peru and Paraguay spans publishing tools, live sports data and AI tools for developers."
+  ],
+  "jobs": [
+    {
+      "name": "ITTI Digital",
+      "date": ["Feb 2026 – actualidad", "Feb 2026 – present"],
+      "role": [
+        "Desarrollador full stack senior y especialista en IA",
+        "Senior Full Stack Developer & AI Engineering Specialist"
+      ],
+      "loc": ["Asunción, Paraguay · Remoto", "Asunción, Paraguay · Remote"],
+      "desc": [
+        "Trabajo en las plataformas de Trece, Unicanal, Radio 650 AM y Radio 1120. Diseño productos internos con React y Go y lidero la adopción de agentes de IA en el equipo.",
+        "I work on the platforms behind Trece, Unicanal, Radio 650 AM and Radio 1120. I design internal products in React and Go and lead the team’s adoption of AI agents."
+      ],
+      "win": [
+        "Con componentes reutilizables de Arc XP, reduje un 25 % el tiempo de lanzamiento de nuevas secciones en varios medios.",
+        "I built reusable Arc XP components that cut the time to launch sections across multiple publications by 25%."
+      ],
+      "extra": [
+        "Definí reglas de arquitectura y extensiones para que los agentes trabajaran a partir de especificaciones y observaciones del sistema.",
+        "I defined architecture guidelines and built extensions for agents to work from specifications and observations of the running system."
+      ],
+      "stack": "React · TypeScript · Go · Arc XP · IA"
+    },
+    {
+      "name": "ITTI Digital / Coderio",
+      "date": ["Oct 2025 – feb 2026", "Oct 2025 – Feb 2026"],
+      "role": ["Consultor full stack senior", "Senior Full Stack Consultant"],
+      "loc": ["Asunción, Paraguay · Remoto", "Asunción, Paraguay · Remote"],
+      "desc": [
+        "Como consultor de Coderio, trabajé en La Tribuna, La Tribu y Crónica. Modernicé componentes de Arc XP y los conecté con API externas.",
+        "As a Coderio consultant, I worked on La Tribuna, La Tribu and Crónica. I modernized Arc XP components and integrated them with external APIs."
+      ],
+      "win": [
+        "Desarrollé un microservicio en Go para procesar y almacenar correos de varios medios fuera de la aplicación principal.",
+        "I built a Go microservice to process and store email for multiple publications outside the main application."
+      ],
+      "extra": [
+        "Audité la carga de imágenes y logotipos y apliqué carga diferida en componentes de alto tráfico.",
+        "I audited image and logo loading and introduced lazy loading in high-traffic components."
+      ],
+      "stack": "Go · React · Arc XP · Core Web Vitals"
+    },
+    {
+      "name": "RPA LATAM / El Comercio",
+      "date": ["Jul 2022 – oct 2025", "Jul 2022 – Oct 2025"],
+      "role": ["Desarrollador frontend y full stack", "Frontend & Full Stack Developer"],
+      "loc": ["Lima, Perú", "Lima, Peru"],
+      "desc": [
+        "Desarrollé el frontend de Depor Resultados y su backend en Django. Integré los datos de Opta para actualizar los marcadores de fútbol en vivo.",
+        "I built the frontend and backend for Depor’s football results page. I used Django to integrate Opta data and update scores in real time."
+      ],
+      "win": [
+        "Reduje un 20 % los tiempos de respuesta de la API de Depor durante los picos de tráfico de los partidos.",
+        "I cut Depor API response times by 20% during match traffic peaks."
+      ],
+      "extra": [
+        "Lideré el desarrollo de la API de resultados y perfiles de futbolistas. Migré parte de la API de Django a microservicios en Go, incorporé GraphQL y automaticé las actualizaciones con canales de Go y tareas programadas. También desarrollé interfaces en React y TypeScript para los medios del grupo.",
+        "I led development of the live scores and player profiles API. I moved parts of the Django API to Go microservices, added GraphQL and automated updates with Go channels and scheduled jobs. I also built React and TypeScript interfaces for the group’s publications."
+      ],
+      "stack": "Django · Opta · Go · GraphQL · React · TypeScript · Arc XP",
+      "project": {
+        "url": "https://depor.com/resultados/",
+        "label": ["Ver Depor Resultados", "View results on Depor"]
+      }
+    },
+    {
+      "name": "DGC Publicidad",
+      "date": ["Jul 2021 – may 2022", "Jul 2021 – May 2022"],
+      "role": ["Desarrollador full stack", "Full Stack Developer"],
+      "loc": ["Lima, Perú", "Lima, Peru"],
+      "desc": [
+        "Lideré un equipo de tres personas en el desarrollo y mantenimiento de sitios web. Trabajé con los clientes para convertir sus requisitos en interfaces y servicios.",
+        "I led a team of three building and maintaining websites. I worked directly with clients to turn requirements into interfaces and services."
+      ],
+      "win": [
+        "Las mejoras de SEO aumentaron el tráfico orgánico un 35 %, según Google Analytics.",
+        "SEO improvements increased organic traffic by 35%, as measured in Google Analytics."
+      ],
+      "extra": [
+        "Construí interfaces en React y servicios con Node.js, Strapi y PostgreSQL.",
+        "I built interfaces with React and services with Node.js, Strapi and PostgreSQL."
+      ],
+      "stack": "React · Node.js · Strapi · PostgreSQL"
+    }
+  ],
+  "products": [
+    {
+      "name": "Compartimelo",
+      "url": "https://compartimelo.com/",
+      "desc": [
+        "Una plataforma para compartir suscripciones de streaming y música en Perú. Reúne grupos verificados y cupos propios en un catálogo con precios en soles.",
+        "A subscription-sharing platform for streaming and music in Peru. It brings verified groups and directly available slots into one catalog priced in Peruvian soles."
+      ],
+      "stack": "Next.js · TypeScript · Go · PostgreSQL · Redis"
+    },
+    {
+      "name": "Binance Pay Verifier",
+      "url": "",
+      "desc": [
+        "Estoy desarrollando una herramienta para comprobar si un pago en USDT llegó a la cuenta indicada y si coincide con el importe esperado. Cada usuario tiene su propio historial.",
+        "I’m building a tool to check whether a USDT payment reached the intended account and matches the expected amount. Each user has a separate history."
+      ],
+      "stack": "Go · PostgreSQL · React · TypeScript"
+    }
+  ],
+  "oss": [
+    {
+      "title": "Calor",
+      "path": "calor-heatlens",
+      "desc": [
+        "Mapas de calor para explorar clics y desplazamientos por componente.",
+        "Heatmaps to explore clicks and scrolling by component."
+      ],
+      "stack": "Go · SQLite · Next.js"
+    },
+    {
+      "title": "MCP aaPanel",
+      "path": "mcp-aapanel",
+      "desc": [
+        "Herramientas para que agentes de IA administren sitios y servidores.",
+        "AI agent tools for managing sites and servers."
+      ],
+      "stack": "TypeScript · MCP"
+    },
+    {
+      "title": "MCP Namecheap",
+      "path": "mcp-namecheap",
+      "desc": [
+        "Gestión de dominios y registros DNS desde agentes de IA.",
+        "Domain and DNS management for AI agents."
+      ],
+      "stack": "TypeScript · MCP"
+    },
+    {
+      "title": "Cursor MCP Plugins",
+      "path": "cursor-mcp-plugins",
+      "desc": [
+        "Integraciones con Search Console, Analytics 4 y aaPanel para Cursor.",
+        "Search Console, Analytics 4 and aaPanel integrations for Cursor."
+      ],
+      "stack": "Cursor · MCP"
+    },
+    {
+      "title": "srvmon",
+      "path": "srvmon",
+      "desc": [
+        "Historial de CPU, memoria y procesos de servidores Linux.",
+        "CPU, memory and process history for Linux servers."
+      ],
+      "stack": "Python · SQLite"
+    }
+  ],
+  "skills": [
+    {
+      "title": ["Frontend", "Frontend"],
+      "desc": "React, Next.js, TypeScript, Arc XP, Astro, Tailwind CSS"
+    },
+    {
+      "title": ["Backend", "Backend"],
+      "desc": "Go, Node.js, NestJS, Django, GraphQL, REST, PostgreSQL"
+    },
+    {
+      "title": ["Infraestructura", "Infrastructure"],
+      "desc": "AWS, Docker, GitLab CI/CD, Redis, SQLite"
+    },
+    {
+      "title": ["Ingeniería de IA", "AI engineering"],
+      "desc": "MCP, Cursor, SDD, ODD, Jira, Confluence, Figma"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+body,
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+body {
+  font:
+    500 16px/1.45 Sans,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  border: 0;
+  outline-offset: 5px;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    transform 0.22s,
+    border-color 0.22s,
+    box-shadow 0.22s;
+}
+button:active,
+a:active {
+  transform: scale(0.97);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--pop);
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 14px;
+}
+.skip:focus {
+  top: 12px;
+}
+svg {
+  display: block;
+  flex: none;
+}
+.i {
+  width: 1.25em;
+  height: 1.25em;
+}
+.stage {
+  margin: 0;
+  position: relative;
+  user-select: none;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: 0;
+}
+.lang {
+  display: inline-flex;
+  align-items: center;
+  font: 600 13px/1 Mono;
+  gap: 2px;
+}
+.lang button {
+  min-height: 44px;
+  min-width: 30px;
+  opacity: 0.53;
+  transition: opacity 0.2s;
+}
+.lang span {
+  opacity: 0.35;
+}
+.lang button:hover,
+.lang button[aria-pressed="true"] {
+  opacity: 1;
+}
+.mono {
+  font-family: Mono, monospace;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 5;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wrap {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1920px;
+  padding-inline: var(--edge);
+}
+h1 {
+  font-family: Display, sans-serif;
+  font-weight: 700;
+}
+::selection {
+  color: white;
+  background: var(--pop);
+}
+.enter {
+  animation: enter 0.7s both cubic-bezier(0.17, 0.73, 0.38, 0.99);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.lift:hover {
+  transform: translateY(-3px);
+}
+.lift:active {
+  transform: translateY(1px);
+}
+.links button,
+.links a {
+  min-height: 44px;
+}
+.links > *:hover {
+  color: var(--pop);
+}
+@media (max-width: 680px) {
+  .lang {
+    font-size: 12px;
+    gap: 0;
+  }
+  .lang button {
+    min-width: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::after,
+  ::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.lang button {
+  opacity: 0.72;
+}
+.lang span {
+  opacity: 0.67;
+}
+.bar .lang button {
+  position: relative;
+}
+.lang button:after {
+  content: "";
+  position: absolute;
+  inset: 0 -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage.live canvas {
+    animation: focusIn 0.36s both ease-out;
+  }
+  @keyframes focusIn {
+    from {
+      opacity: 0.92;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (pointer: coarse) {
+  .actions button,
+  .actions a,
+  .links button,
+  .links a {
+    position: relative;
+  }
+  .actions a:after,
+  #theme:after {
+    content: "";
+    position: absolute;
+    inset: -5px -2px;
+  }
+}

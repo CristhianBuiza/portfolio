@@ -1,0 +1,10 @@
+---
+interface Props {
+  value: string[];
+}
+const { value } = Astro.props;
+---
+
+<span data-es={value[0]} data-en={value[1]}>
+  {value[Astro.params.lang === "en" ? 1 : 0]}
+</span>

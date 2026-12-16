@@ -1,0 +1,11 @@
+---
+import Text from "./Text.astro";
+import Icon from "./Icon.astro";
+const en = Astro.params.lang === "en";
+const file = "Cristhian_Buiza_Infantes_CV_" + (en ? "EN" : "ES") + ".pdf";
+---
+
+<a class="cv" download={file} href={"/cv/" + file}>
+  <Text value={["Descargar CV", "Download CV"]} />
+  <Icon name="download" />
+</a>

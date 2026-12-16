@@ -1,0 +1,53 @@
+---
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+import Text from "./Text.astro";
+import Resume from "./Resume.astro";
+const nav = [
+  ["experience", "Experiencia", "Experience"],
+  ["projects", "Proyectos", "Projects"],
+  ["skills", "Habilidades", "Skills"],
+];
+const english = Astro.params.lang === "en";
+---
+
+<header class="bar wrap">
+  <Brand />
+  <nav class="links row">
+    {nav.map(([key, es, en]) => (
+      <a href={"#" + key}>
+        <Text value={[es, en]} />
+      </a>
+    ))}
+  </nav>
+  <div class="actions row">
+    <div class="lang">
+      <button data-lang="es" aria-label="Español" aria-pressed={!english}>
+        ES
+      </button>
+      <span>/</span>
+      <button data-lang="en" aria-label="English" aria-pressed={english}>
+        EN
+      </button>
+    </div>
+    <button id="theme" aria-label="Cambiar iluminación" data-alt="Toggle lighting" aria-pressed="true">
+      <Icon name="moon" />
+      <Icon name="sun" />
+    </button>
+    <a class="mail" href="#contact">
+      <Text value={["Hablemos", "Contact"]} />
+      <Icon name="external" />
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="navsmall" aria-label="Menú" data-alt="Menu">
+      <Icon name="menu" />
+    </button>
+  </div>
+  <nav id="navsmall" hidden>
+    {[...nav, ["contact", "Contacto", "Contact"]].map(([key, es, en]) => (
+      <a href={"#" + key}>
+        <Text value={[es, en]} />
+      </a>
+    ))}
+    <Resume />
+  </nav>
+</header>
