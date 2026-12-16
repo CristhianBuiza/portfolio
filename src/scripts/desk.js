@@ -40,8 +40,8 @@ export function mountDesk(state, change) {
     el: 0.32,
     center: [0, 1.29, 0],
     shadow: true,
-    orbit: 0.07,
-    tilt: 0.049,
+    orbit: 0.13,
+    tilt: 0.09,
   });
   if (s) create(s);
   return (next) => {
@@ -49,56 +49,153 @@ export function mountDesk(state, change) {
     night = next.night;
     changes();
   };
-  function project(k) {
-    return texture(900, 636, (c, w, h) => {
-      const rect = (x, y, a, b, r, t) => {
-        c.fillStyle = t;
-        c.beginPath();
-        c.roundRect(x, y, a, b, r);
-        c.fill();
-      };
-      const txt = (str, x, y, size, clr, font = "Arial") => {
-        c.fillStyle = clr;
-        c.font = "bold " + size + "px " + font;
-        c.fillText(str, x, y);
-      };
-      const t = ["#e6e5fc", "#e6f5ee", "#191e33"][k],
-        ink = k === 2 ? "#fff4db" : "#242239";
-      rect(0, 0, w, h, 0, t);
-      rect(0, 0, w, 86, 0, "#27273e");
-      for (let j = 0; j < 3; j++)
-        rect(53 + 43 * j, 37, 22, 22, 12, ["#ff8854", "#ffcc74", "#a4e89b"][j]);
-      txt(["01 / MEDIA", "02 / WEB", "03 / BETA"][k], 580, 63, 36, "#ffe8da", "monospace");
-      if (k === 0) {
-        txt("ITTI Digital", 57, 240, 140, ink);
-        rect(53, 278, 794, 7, 3, ink);
-        ["Trece", "Unicanal", "650 AM"].forEach((title, i) => {
-          let x = 55 + 270 * i;
-          rect(x, 324, 246, 146, 16, ["#8458e8", "#fb744b", "#327a65"][i]);
-          txt(title, x + 17, 414, 49, "#fff9ed");
-          for (let j = 0; j < 3; j++)
-            rect(x, 505 + 27 * j, 239 - 38 * j, 10, 4, j === 0 ? ink : "#777798");
-        });
-      } else if (k === 1) {
-        txt("Compartimelo", 43, 231, 117, "#095c47");
-        const sym = ["▶", "♫", "✦"];
-        for (let j = 0; j < 3; j++) {
-          let x = 46 + 272 * j;
-          rect(x, 287, 251, 235, 32, ["#775bae", "#fa6d49", "#fbb947"][j]);
-          txt(sym[j], x + 71, 454, 135, "#ffffff");
-        }
-        for (let j = 0; j < 3; j++) rect(45 + 273 * j, 554, 183, 18, 7, "#569382");
-      } else {
-        txt("Binance Pay", 58, 228, 118, ink);
-        txt("Verifier", 58, 360, 121, "#ffce64");
-        rect(55, 411, 790, 153, 23, "#27364a");
-        rect(91, 437, 96, 96, 53, "#6de6b2");
-        txt("✓", 104, 512, 83, "#182733");
-        txt("USDT", 216, 518, 91, ink);
-        txt("DEMO", 628, 502, 49, "#8cf1bd", "monospace");
+  function chrome(c, w, title, hint) {
+    c.fillStyle = "#27273e";
+    c.fillRect(0, 0, w, 58);
+    for (let j = 0; j < 3; j++) {
+      c.beginPath();
+      c.arc(36 + 28 * j, 29, 8, 0, tau);
+      c.fillStyle = ["#ff8854", "#ffcc74", "#a4e89b"][j];
+      c.fill();
+    }
+    c.fillStyle = "#3a3a55";
+    c.beginPath();
+    c.roundRect(128, 14, w - 250, 30, 10);
+    c.fill();
+    c.fillStyle = "#ffe8da";
+    c.font = "600 18px monospace";
+    c.fillText(title, 144, 35);
+    if (hint) {
+      c.fillStyle = "#9d9bb8";
+      c.font = "600 15px monospace";
+      c.fillText(hint, w - 108, 35);
+    }
+  }
+  function cover(c, img, x, y, a, b) {
+    const s = Math.max(a / img.width, b / img.height),
+      sw = a / s,
+      sh = b / s;
+    c.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, a, b);
+  }
+  function paintFallback(c, w, h, k) {
+    const rect = (x, y, a, b, r, t) => {
+      c.fillStyle = t;
+      c.beginPath();
+      c.roundRect(x, y, a, b, r);
+      c.fill();
+    };
+    const txt = (str, x, y, size, clr, font = "Arial") => {
+      c.fillStyle = clr;
+      c.font = "bold " + size + "px " + font;
+      c.fillText(str, x, y);
+    };
+    const t = ["#e6e5fc", "#e6f5ee", "#191e33"][k],
+      ink = k === 2 ? "#fff4db" : "#242239";
+    rect(0, 0, w, h, 0, t);
+    chrome(c, w, ["01 / MEDIA", "02 / WEB", "03 / BETA"][k]);
+    if (k === 0) {
+      txt("ITTI Digital", 57, 240, 140, ink);
+      rect(53, 278, 794, 7, 3, ink);
+      ["La Tribuna", "Crónica", "Trece"].forEach((title, i) => {
+        let x = 55 + 270 * i;
+        rect(x, 324, 246, 146, 16, ["#8458e8", "#fb744b", "#327a65"][i]);
+        txt(title, x + 17, 414, 36, "#fff9ed");
+        for (let j = 0; j < 3; j++)
+          rect(x, 505 + 27 * j, 239 - 38 * j, 10, 4, j === 0 ? ink : "#777798");
+      });
+    } else if (k === 1) {
+      txt("Compartimelo", 43, 231, 117, "#095c47");
+      const sym = ["▶", "♫", "✦"];
+      for (let j = 0; j < 3; j++) {
+        let x = 46 + 272 * j;
+        rect(x, 287, 251, 235, 32, ["#775bae", "#fa6d49", "#fbb947"][j]);
+        txt(sym[j], x + 71, 454, 135, "#ffffff");
       }
-      for (let y = 0; y < h; y += 5) rect(0, y, w, 1, 0, "#0f113524");
+      for (let j = 0; j < 3; j++) rect(45 + 273 * j, 554, 183, 18, 7, "#569382");
+    } else {
+      txt("Binance Pay", 58, 228, 118, ink);
+      txt("Verifier", 58, 360, 121, "#ffce64");
+      rect(55, 411, 790, 153, 23, "#27364a");
+      rect(91, 437, 96, 96, 53, "#6de6b2");
+      txt("✓", 104, 512, 83, "#182733");
+      txt("USDT", 216, 518, 91, ink);
+      txt("DEMO", 628, 502, 49, "#8cf1bd", "monospace");
+    }
+    for (let y = 0; y < h; y += 5) rect(0, y, w, 1, 0, "#0f113524");
+  }
+  function project(k) {
+    return texture(900, 636, (c, w, h) => paintFallback(c, w, h, k));
+  }
+  function liveScreen(slides, fallback, onUpdate) {
+    const w = 900,
+      h = 636,
+      canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const c = canvas.getContext("2d");
+    const tex = new T.CanvasTexture(canvas);
+    tex.colorSpace = T.SRGBColorSpace;
+    tex.anisotropy = 4;
+    paintFallback(c, w, h, fallback);
+    let index = 0,
+      images = slides.map(() => null),
+      ready = 0,
+      lastSwitch = 0;
+    function draw(i = index) {
+      const slide = slides[i],
+        img = images[i];
+      if (!img) return;
+      c.fillStyle = "#12121f";
+      c.fillRect(0, 0, w, h);
+      chrome(c, w, slide.host, slides.length > 1 ? i + 1 + " / " + slides.length : "");
+      cover(c, img, 0, 58, w, h - 58);
+      c.fillStyle = "#0f11352a";
+      for (let y = 58; y < h; y += 4) c.fillRect(0, y, w, 1);
+      if (slides.length > 1) {
+        const tabW = 168;
+        slides.forEach((s, j) => {
+          const x = 24 + j * (tabW + 10),
+            on = j === i;
+          c.fillStyle = on ? "#fff8e8" : "#2c2c44";
+          c.beginPath();
+          c.roundRect(x, h - 46, tabW, 28, 9);
+          c.fill();
+          c.fillStyle = on ? "#241f38" : "#d9d6ef";
+          c.font = "700 15px Arial";
+          c.fillText(s.label, x + 14, h - 27);
+        });
+      }
+      tex.needsUpdate = true;
+      onUpdate?.();
+    }
+    slides.forEach((slide, i) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        images[i] = img;
+        ready++;
+        if (i === index) draw(i);
+      };
+      img.src = slide.src;
     });
+    return {
+      map: tex,
+      next() {
+        if (ready < 1) return;
+        index = (index + 1) % slides.length;
+        draw(index);
+        lastSwitch = 0;
+      },
+      tick(dt) {
+        if (slides.length < 2 || ready < slides.length) return;
+        lastSwitch += dt;
+        if (lastSwitch > 4.2) {
+          index = (index + 1) % slides.length;
+          draw(index);
+          lastSwitch = 0;
+        }
+      },
+    };
   }
   function terminal(type) {
     return texture(900, 636, (c, w, h) => {
@@ -299,9 +396,38 @@ export function mountDesk(state, change) {
         pi / 2;
     for (let j = 0; j < 8; j++)
       box(head, 0.035, 0.69, 0.052, -1.908, 0.51, 0.34 + j * 0.08, latte, 0.014);
+    const live = {
+      itti: liveScreen(
+        [
+          {
+            src: "/shots/latribuna.webp",
+            label: "La Tribuna",
+            host: "latribuna.com.py",
+          },
+          {
+            src: "/shots/cronica.webp",
+            label: "Crónica",
+            host: "cronica.com.py",
+          },
+        ],
+        0,
+        refresh,
+      ),
+      compartimelo: liveScreen(
+        [
+          {
+            src: "/shots/compartimelo.webp",
+            label: "Compartimelo",
+            host: "compartimelo.com",
+          },
+        ],
+        1,
+        refresh,
+      ),
+    };
     const screens = {
-      itti: project(0),
-      compartimelo: project(1),
+      itti: live.itti.map,
+      compartimelo: live.compartimelo.map,
       pay: project(2),
       calor: terminal(0),
       mcp: terminal(1),
@@ -728,7 +854,9 @@ export function mountDesk(state, change) {
         a >= 0
           ? tr(...labels[a])
           : q.intersectObject(screen).length
-            ? $("#project-name").textContent
+            ? current === "itti"
+              ? tr("Cambiar captura · ITTI", "Switch screenshot · ITTI")
+              : $("#project-name").textContent
             : q.intersectObject(lamp, true).length
               ? tr("Cambiar luz", "Toggle light")
               : "";
@@ -778,8 +906,10 @@ export function mountDesk(state, change) {
       } else if (pick === hits[2]) location.hash = "experience";
       else if (pick === hits[3]) location.hash = "contact";
       else if (pick === hits[4]) $(".cv").click();
-      else if (ray.intersectObject(screen).length) $("#select").click();
-      else if (ray.intersectObject(lamp, true).length) $("#theme").click();
+      else if (ray.intersectObject(screen).length) {
+        if (current === "itti") live.itti.next();
+        else $("#select").click();
+      } else if (ray.intersectObject(lamp, true).length) $("#theme").click();
     };
     let since = 0;
     changes = () => {
@@ -800,6 +930,7 @@ export function mountDesk(state, change) {
     let focus = current === "depor" ? 1 : 0;
     start((t, _sx, _sy, dt) => {
       since += dt;
+      live.itti.tick(current === "itti" ? dt : 0);
       root.rotation.y +=
         (drag + 0.026 * sin(t * 0.46) - root.rotation.y) * (reduced ? 1 : 1 - Math.exp(-dt * 7.6));
       // Track the curved display in world space as the desk rotates.

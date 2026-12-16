@@ -18,7 +18,9 @@ const { outputFiles } = await build({
   target: "es2020",
   legalComments: "none",
 });
-const js = outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+const js = outputFiles[0].text
+  .replace(/\/shots\/[\w-]+\.webp/g, (file) => data(file, "image/webp"))
+  .replace(/<\/script/gi, "<\\/script");
 const pdf = ["es", "en"]
   .map(
     (lang) =>
@@ -34,7 +36,8 @@ page = page
   .replace(/<link rel="(?:alternate|modulepreload)"[^>]+>/g, "")
   .replace(/href="\/cv\/[^"]+\.pdf"/g, 'href="#cv"')
   .replace(/\/fonts\/[\w-]+\.woff2/g, (file) => data(file, "font/woff2"))
-  .replace(/\/stills\/[\w-]+\.webp/g, (file) => data(file, "image/webp"));
+  .replace(/\/stills\/[\w-]+\.webp/g, (file) => data(file, "image/webp"))
+  .replace(/\/shots\/[\w-]+\.webp/g, (file) => data(file, "image/webp"));
 const licenses = [
   "three-LICENSE.txt",
   ...readdirSync("dist/fonts")

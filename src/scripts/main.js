@@ -91,6 +91,25 @@ function clock() {
 }
 clock();
 setInterval(clock, 15000);
+if (!reduced) {
+  for (const host of all("[data-tilt]")) {
+    const card = host.matches(".media-card") ? host : host.querySelector(".shot");
+    if (!card) continue;
+    host.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = host.getBoundingClientRect(),
+        x = (e.clientX - r.left) / r.width - 0.5,
+        y = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add("is-tilting");
+      card.style.transform =
+        "rotateY(" + x * 18 + "deg) rotateX(" + -y * 12 + "deg) scale(1.04)";
+    });
+    host.addEventListener("pointerleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("transform");
+    });
+  }
+}
 // The content and monitor controls work before the 3D runtime is ready.
 if (reduced || !window.WebGL2RenderingContext) {
   stage.classList.add("still");

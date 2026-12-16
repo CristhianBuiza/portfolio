@@ -43,7 +43,19 @@
         "Audité la carga de imágenes y logotipos y apliqué carga diferida en componentes de alto tráfico.",
         "I audited image and logo loading and introduced lazy loading in high-traffic components."
       ],
-      "stack": "Go · React · Arc XP · Core Web Vitals"
+      "stack": "Go · React · Arc XP · Core Web Vitals",
+      "media": [
+        {
+          "name": "La Tribuna",
+          "url": "https://www.latribuna.com.py/",
+          "shot": "/shots/latribuna.webp"
+        },
+        {
+          "name": "Crónica",
+          "url": "https://www.cronica.com.py/",
+          "shot": "/shots/cronica.webp"
+        }
+      ]
     },
     {
       "name": "RPA LATAM / El Comercio",

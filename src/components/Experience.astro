@@ -29,7 +29,7 @@ const metrics = [
       ))}
     </div>
     <div class="jobs">
-      {data.jobs.map(({ name, date, role, loc, desc, win, extra, stack, project }, i) => (
+      {data.jobs.map(({ name, date, role, loc, desc, win, extra, stack, project, media }, i) => (
         <article class="job" id={"job-" + i}>
           <div class="when">
             <Text value={date} />
@@ -68,6 +68,19 @@ const metrics = [
               <Text value={project.label} />
               <Icon name="external" />
             </a>
+          )}
+          {media && (
+            <div class="job-media">
+              {media.map(({ name, url, shot }) => (
+                <a class="media-card" href={url} target="_blank" rel="noopener noreferrer" data-tilt>
+                  <img src={shot} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                  <span>
+                    {name}
+                    <Icon name="external" />
+                  </span>
+                </a>
+              ))}
+            </div>
           )}
         </article>
       ))}

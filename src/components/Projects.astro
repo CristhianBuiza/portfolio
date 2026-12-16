@@ -16,8 +16,8 @@ const github = "https://github.com/CristhianBuiza";
     <div class="duo">
       {data.products.map(({ name, url, desc, stack }, i) => (
         <article class="product" id={"product-" + i}>
-          <div class={"art art" + i} aria-hidden="true">
-            <div class="shot">
+          <div class={"art art" + i} data-tilt aria-hidden="true">
+            <div class={"shot" + (i === 0 ? " shot-live" : "")}>
               {i === 1 ? (
                 <>
                   <div class="status">
@@ -32,21 +32,21 @@ const github = "https://github.com/CristhianBuiza";
                 </>
               ) : (
                 <>
-                  <div class="status">
-                    <b>Compartimelo</b>
-                    <b>···</b>
+                  <div class="browser-bar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <b>compartimelo.com</b>
                   </div>
-                  <div class="pf">
-                    <b>♫</b>
-                    <b>▶</b>
-                    <b>✦</b>
-                  </div>
-                  <div class="people">
-                    <i>C</i>
-                    <i>M</i>
-                    <i>L</i>
-                    <i>+</i>
-                  </div>
+                  <img
+                    class="shot-img"
+                    src="/shots/compartimelo.webp"
+                    alt=""
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </>
               )}
             </div>
